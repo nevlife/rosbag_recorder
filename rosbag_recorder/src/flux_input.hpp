@@ -29,7 +29,7 @@ public:
   std::uint64_t fingerprint() const { return fingerprint_; }
 
 private:
-  void on_frame(const flux::FrameView & view);
+  void on_frame(const flux::Frame & view);
 
   rclcpp::Clock::SharedPtr clock_;
   rclcpp::Logger logger_;

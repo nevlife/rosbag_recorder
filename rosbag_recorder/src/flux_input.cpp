@@ -16,12 +16,12 @@ FluxInput::FluxInput(rclcpp::Node & node, const std::string & topic, std::uint64
   fingerprint_(fingerprint),
   encoder_(topic, fingerprint),
   subscription_(
-    node, topic, fingerprint, flux::QoS{}, [this](const flux::FrameView & view) { on_frame(view); })
+    node, topic, flux::QoS{}, [this](const flux::Frame & view) { on_frame(view); }, {}, fingerprint)
 {
   subscription_.add_to_callback_group(node);
 }
 
-void FluxInput::on_frame(const flux::FrameView & view)
+void FluxInput::on_frame(const flux::Frame & view)
 {
   if (!callback_) {
     return;
