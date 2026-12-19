@@ -65,7 +65,7 @@ class RecorderWidget(QWidget):
         self.tree.setColumnCount(len(COLUMNS))
         self.tree.setHeaderLabels(COLUMNS)
         header = self.tree.header()
-        header.setSectionResizeMode(QHeaderView.Interactive)
+        header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
         for column, width in enumerate(WIDTHS):
             header.resizeSection(column, width)
         header.setStretchLastSection(True)
@@ -141,7 +141,7 @@ class RecorderWidget(QWidget):
         return [
             TopicSelection(name=name, transport=transport)
             for (transport, name), item in self.items.items()
-            if item.checkState(0) == Qt.Checked
+            if item.checkState(0) == Qt.CheckState.Checked
         ]
 
     def selection_changed(self, item, column):
@@ -176,7 +176,7 @@ class RecorderWidget(QWidget):
         overwrite = name in self.profiles
         if overwrite:
             answer = QMessageBox.question(self, 'Save profile', f'Replace profile {name}?')
-            if answer != QMessageBox.Yes:
+            if answer != QMessageBox.StandardButton.Yes:
                 return
         self.call(SaveProfile, 'save_profile', profile=name, topics=topics, overwrite=overwrite)
 
@@ -251,15 +251,21 @@ class RecorderWidget(QWidget):
                 category = topic.group or 'Uncategorized'
                 if category not in groups:
                     group = QTreeWidgetItem(self.tree, [category])
-                    group.setFlags(group.flags() | Qt.ItemIsUserCheckable | Qt.ItemIsTristate)
+                    group.setFlags(
+                        group.flags() | Qt.ItemFlag.ItemIsUserCheckable
+                        | Qt.ItemFlag.ItemIsAutoTristate
+                    )
                     groups[category] = group
                 item = QTreeWidgetItem(
                     groups[category], [topic.name, topic.transport.upper(), topic.type]
                 )
-                item.setFlags(item.flags() | Qt.ItemIsUserCheckable)
+                item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
                 key = (topic.transport, topic.name)
                 item.setCheckState(
-                    0, checked.get(key, Qt.Checked if topic.selected else Qt.Unchecked)
+                    0, checked.get(
+                        key,
+                        Qt.CheckState.Checked if topic.selected else Qt.CheckState.Unchecked,
+                    )
                 )
                 item.setToolTip(0, topic.name)
                 item.setToolTip(2, topic.type)
@@ -270,7 +276,9 @@ class RecorderWidget(QWidget):
             item = self.items[(topic.transport, topic.name)]
             item.setText(7, str(topic.publishers))
             if not self.dirty:
-                item.setCheckState(0, Qt.Checked if topic.selected else Qt.Unchecked)
+                item.setCheckState(
+                    0, Qt.CheckState.Checked if topic.selected else Qt.CheckState.Unchecked
+                )
         self.tree.blockSignals(False)
         if self.last_health:
             self.refresh_health()
@@ -315,6 +323,7 @@ class RecorderWidget(QWidget):
 
 
 class RecorderPlugin(Plugin):
+
     def __init__(self, context):
         super().__init__(context)
         self.setObjectName('RosbagRecorder')

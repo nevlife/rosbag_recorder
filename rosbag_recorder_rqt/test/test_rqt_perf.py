@@ -31,7 +31,7 @@ def test_many_topics():
     ]
     try:
         widget.on_topics(topics)
-        widget.tree.topLevelItem(0).setCheckState(0, Qt.Checked)
+        widget.tree.topLevelItem(0).setCheckState(0, Qt.CheckState.Checked)
         items = dict(widget.items)
         for count in range(5):
             health = Health(state=Health.PREVIEW, remaining_min=math.nan)
@@ -54,7 +54,7 @@ def test_many_topics():
             assert all(item.text(6) == str(count) for item in widget.items.values())
         widget.on_topics(topics + [AvailableTopic(name='/new', transport='ros')])
         assert len(widget.items) == 501 and len(widget.selected_topics()) == 500
-        assert widget.items[('ros', '/new')].checkState(0) == Qt.Unchecked
+        assert widget.items[('ros', '/new')].checkState(0) == Qt.CheckState.Unchecked
     finally:
         widget.shutdown()
         widget.close()
