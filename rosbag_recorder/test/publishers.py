@@ -17,6 +17,7 @@ POINTS = 262144
 
 
 class Publishers(Node):
+
     def __init__(self):
         super().__init__('test_publishers')
         self.chatter = self.create_publisher(String, '/test/chatter', 10)

@@ -53,6 +53,7 @@ def generate_test_description():
 
 
 class TestSelection(unittest.TestCase):
+
     @classmethod
     def setUpClass(cls):
         rclpy.init()

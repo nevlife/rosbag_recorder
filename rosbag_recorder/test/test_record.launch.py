@@ -57,6 +57,7 @@ def generate_test_description():
 
 
 class TestRecord(unittest.TestCase):
+
     bag = None
     live = None
 

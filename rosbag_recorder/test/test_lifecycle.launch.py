@@ -69,6 +69,7 @@ def generate_test_description():
 
 
 class TestLifecycle(unittest.TestCase):
+
     @classmethod
     def setUpClass(cls):
         rclpy.init()

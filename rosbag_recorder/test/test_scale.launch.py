@@ -89,6 +89,7 @@ def generate_test_description():
 
 
 class TestScale(unittest.TestCase):
+
     @classmethod
     def setUpClass(cls):
         rclpy.init()

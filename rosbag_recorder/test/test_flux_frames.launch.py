@@ -82,6 +82,7 @@ def split_meta(meta):
 
 
 class TestFluxFrames(unittest.TestCase):
+
     @classmethod
     def setUpClass(cls):
         rclpy.init()
